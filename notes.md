@@ -74,3 +74,20 @@ An unknown category (<script>) is ignored. msg=added shows the message; an unkno
 3. Why does delete.php use basename() before unlink()? It removes any folder part, so only a file inside uploads can be deleted.
 
 4. What does fputcsv do for a value that contains a comma? It puts the value in double quotes, so it stays in one cell.
+
+## Task 6: upload
+
+| Test | Result |
+|---|---|
+| Normal PNG | Accepted, thumbnail shown, saved under a random name; file removed when the event was deleted |
+| File over 1 MB | Refused: The poster must be smaller than 1 MB. |
+| fake.jpg (really text) | Refused: The poster must be a real JPG, PNG or WEBP image. |
+| shell.png (really PHP) | Refused: The poster must be a real JPG, PNG or WEBP image. |
+
+1. Why is the real type checked with finfo and not with the file name or the browser's type? The visitor controls the name and the declared type; finfo reads the file content.
+
+2. Why does the file get a random name? It prevents overwriting other files and removes dangerous names or paths.
+
+3. What does .htaccess in uploads protect against? Running a script that reached the folder, and listing the folder's files.
+
+4. Which PHP settings limit upload size? upload_max_filesize and post_max_size in php.ini.
