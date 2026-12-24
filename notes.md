@@ -64,7 +64,7 @@ An unknown category (<script>) is ignored. msg=added shows the message; an unkno
 | events.php | 200 | The events list |
 | delete.php (typed in the address bar) | 405 | 405 Method Not Allowed: use the Delete button |
 | nonexistent.php | 404 | Not Found |
-| data/events.json | 403 expected, confirm on XAMPP | Forbidden (Apache .htaccess rule) |
+| data/events.json | 403 | Forbidden (Apache .htaccess rule) |
 | export.php | 200 | The CSV file downloads |
 
 1. Why must delete use POST? Links can be prefetched, followed by crawlers or hidden in images, so a GET must never change data.
@@ -102,7 +102,7 @@ An unknown category (<script>) is ignored. msg=added shows the message; an unkno
 | 4 | POSTed id=abc to delete.php | "That event does not exist", no data changed | filter_var(FILTER_VALIDATE_INT) |
 | 5 | Uploaded an image over 1 MB | The poster must be smaller than 1 MB. Nothing saved | $file["size"] > 1_000_000 |
 | 6 | Uploaded a text file renamed to .png | The poster must be a real JPG, PNG or WEBP image. Nothing saved | finfo and getimagesize() |
-| 7 | Open data/events.json and uploads/ (needs Apache, confirm on XAMPP) | Expected: 403 and refused listing | data/.htaccess, Options -Indexes |
+| 7 | Opened data/events.json and uploads/ | 403 and refused listing | data/.htaccess, Options -Indexes |
 | 8 | Opened api/events.php?id=1%20OR%201=1 | 404 JSON error | filter_var on id |
 
 Something I would still improve: CSRF tokens for the forms, a login for the admin pages and a real database.
