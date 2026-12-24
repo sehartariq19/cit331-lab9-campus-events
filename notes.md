@@ -24,3 +24,23 @@
    Experiment, last ] deleted: 0, 1, yes, 1, yes, yes, 0. Experiment, file renamed: 0, 1, yes, 1, yes, yes, 0. No crash in either; the file was restored afterwards.
 
 5. What would happen to the data if two visitors saved at the same instant without a lock? The writes could mix and damage the file, or one save could overwrite the other.
+
+## Task 3: list
+
+| Address | Events shown |
+|---|---|
+| category=Workshop | 2 |
+| when=upcoming | 4 |
+| when=past | 2 |
+| q=lab | 3 |
+| category=Talk&when=past | 0 |
+
+An unknown category (<script>) is ignored. msg=added shows the message; an unknown msg shows nothing.
+
+1. What does `use ($category, $when, $q, $today)` do in the filter function? It passes those outside variables into the anonymous function.
+
+2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work? In YYYY-MM-DD form the largest unit comes first and the digits are zero-padded, so text order is date order.
+
+3. Why are the flash messages looked up in an array instead of printed? Only known messages can appear. Printing $_GET["msg"] directly would let a crafted link inject script (XSS).
+
+4. Which array functions calculate the statistics? count, array_filter, array_sum, array_column and array_count_values.
