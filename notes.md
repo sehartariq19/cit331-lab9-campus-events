@@ -44,3 +44,15 @@ An unknown category (<script>) is ignored. msg=added shows the message; an unkno
 3. Why are the flash messages looked up in an array instead of printed? Only known messages can appear. Printing $_GET["msg"] directly would let a crafted link inject script (XSS).
 
 4. Which array functions calculate the statistics? count, array_filter, array_sum, array_column and array_count_values.
+
+## Task 4: add
+
+1. What is Post-Redirect-Get and which problem does it solve? A successful POST is answered with a redirect to a GET page, so refreshing does not save the event twice.
+
+2. Which function validated the seats? What does it return for "ten"? filter_var with FILTER_VALIDATE_INT and a range of 1 to 500. It returns false.
+
+3. How is the date validated (two checks)? It must be a real YYYY-MM-DD date (parsed and formatted back to the same text) and it must not be in the past.
+
+4. What was the message when I changed the category value in DevTools? "Choose a category from the list." (tested by posting the value Hacking). in_array with true accepts only exact values from the list.
+
+5. Where should text be escaped: when it is saved or when it is printed? Why? When printed. The stored data stays as written, and each output format needs its own escaping.
