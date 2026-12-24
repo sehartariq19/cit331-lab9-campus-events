@@ -91,3 +91,18 @@ An unknown category (<script>) is ignored. msg=added shows the message; an unkno
 3. What does .htaccess in uploads protect against? Running a script that reached the folder, and listing the folder's files.
 
 4. Which PHP settings limit upload size? upload_max_filesize and post_max_size in php.ini.
+
+## Task 7: attack table
+
+| # | What I did | What happened | Code that stopped it |
+|---|---|---|---|
+| 1 | Added title `<img src=x onerror=alert(1)>` | Shown as text, no alert | e() in events.php |
+| 2 | Opened events.php?q=`<script>alert(1)</script>` | Shown as text in the search box | `e($q)` on the search box value |
+| 3 | Opened delete.php directly | 405, no data changed | REQUEST_METHOD check |
+| 4 | POSTed id=abc to delete.php | "That event does not exist", no data changed | filter_var(FILTER_VALIDATE_INT) |
+| 5 | Uploaded an image over 1 MB | The poster must be smaller than 1 MB. Nothing saved | $file["size"] > 1_000_000 |
+| 6 | Uploaded a text file renamed to .png | The poster must be a real JPG, PNG or WEBP image. Nothing saved | finfo and getimagesize() |
+| 7 | Open data/events.json and uploads/ (needs Apache, confirm on XAMPP) | Expected: 403 and refused listing | data/.htaccess, Options -Indexes |
+| 8 | Opened api/events.php?id=1%20OR%201=1 | 404 JSON error | filter_var on id |
+
+Something I would still improve: CSRF tokens for the forms, a login for the admin pages and a real database.
