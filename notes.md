@@ -56,3 +56,21 @@ An unknown category (<script>) is ignored. msg=added shows the message; an unkno
 4. What was the message when I changed the category value in DevTools? "Choose a category from the list." (tested by posting the value Hacking). in_array with true accepts only exact values from the list.
 
 5. Where should text be escaped: when it is saved or when it is printed? Why? When printed. The stored data stays as written, and each output format needs its own escaping.
+
+## Task 5: delete and export
+
+| Address | Status | What the page shows |
+|---|---|---|
+| events.php | 200 | The events list |
+| delete.php (typed in the address bar) | 405 | 405 Method Not Allowed: use the Delete button |
+| nonexistent.php | 404 | Not Found |
+| data/events.json | 403 expected, confirm on XAMPP | Forbidden (Apache .htaccess rule) |
+| export.php | 200 | The CSV file downloads |
+
+1. Why must delete use POST? Links can be prefetched, followed by crawlers or hidden in images, so a GET must never change data.
+
+2. What do the two headers in export.php do? Content-Type says the response is CSV; Content-Disposition makes the browser download it under the given file name.
+
+3. Why does delete.php use basename() before unlink()? It removes any folder part, so only a file inside uploads can be deleted.
+
+4. What does fputcsv do for a value that contains a comma? It puts the value in double quotes, so it stays in one cell.
